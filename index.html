@@ -17,7 +17,6 @@
       --mint: #2cc4b6;
       --mint-dark: #21a69a;
       --mint-light: #e8faf8;
-      --gold: #ffc700;
       --text-main: #222938;
       --text-muted: #525d73;
       --border: #e2e8f0;
@@ -58,6 +57,18 @@
       color: inherit;
     }
 
+    .info-card p a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--mint);
+      text-underline-offset: 3px;
+    }
+
+    .info-card p a:hover {
+      color: var(--mint-dark);
+    }
+
     /* HEADER & NAVBAR */
     .top-bar {
       background: var(--navy);
@@ -76,8 +87,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
+      background: var(--white);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
@@ -142,7 +152,6 @@
       border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
-      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -150,7 +159,6 @@
 
     .btn-pill-mint:hover {
       background: var(--mint-dark);
-      transform: translateY(-1px);
     }
 
     .btn-pill-navy {
@@ -160,7 +168,6 @@
       border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
-      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -168,7 +175,6 @@
 
     .btn-pill-navy:hover {
       background: var(--navy-dark);
-      transform: translateY(-1px);
     }
 
     /* BREADCRUMB */
@@ -234,7 +240,7 @@
     }
 
     h1.article-title {
-      font-size: clamp(28px, 4vw, 38px);
+      font-size: 34px;
       line-height: 1.28;
       color: var(--navy);
       font-weight: 800;
@@ -289,7 +295,6 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
-      user-select: none;
     }
 
     .toc-header h2 {
@@ -363,11 +368,6 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      transition: transform 0.2s ease;
-    }
-
-    .cta-img-link:hover {
-      transform: translateY(-3px);
     }
 
     .cta-img-link img {
@@ -425,11 +425,6 @@
     .cta-single-center a {
       display: inline-block;
       max-width: 560px;
-      transition: transform 0.2s ease;
-    }
-
-    .cta-single-center a:hover {
-      transform: translateY(-3px);
     }
 
     /* SECTIONS & CARDS */
@@ -439,7 +434,7 @@
     }
 
     h2.section-h2 {
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: 26px;
       color: var(--navy);
       font-weight: 800;
       margin-bottom: 18px;
@@ -523,7 +518,7 @@
       display: inline-block;
       background: var(--mint);
       color: var(--white);
-      font-size: clamp(18px, 2.5vw, 22px);
+      font-size: 21px;
       font-weight: 800;
       padding: 12px 34px;
       border-radius: 999px;
@@ -543,11 +538,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s ease;
-    }
-
-    .yt-card:hover {
-      transform: translateY(-4px);
     }
 
     .yt-thumb-box {
@@ -616,10 +606,6 @@
       font-size: 15.5px;
       font-weight: 600;
       line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .yt-link-hint {
@@ -839,7 +825,6 @@
       justify-content: center;
       font-size: 18px;
       font-weight: 800;
-      transition: transform 0.25s ease;
     }
 
     .faq-item.active .faq-icon {
@@ -849,9 +834,11 @@
     }
 
     .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
+      display: none;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
     }
 
     .faq-answer-inner {
@@ -1264,7 +1251,7 @@
         <div id="morpheus8" class="info-card">
           <h3>1. Morpheus8 Program</h3>
           <p>
-            Morpheus8 combines microneedling with radiofrequency (RF) energy to deliver heat into the deeper layers of the skin. This helps stimulate collagen production and improve skin texture.
+            <a href="https://bangkokaestheticclinic.com/body-contouring-morpheus8/" target="_blank" rel="noopener noreferrer">Morpheus8</a> combines microneedling with radiofrequency (RF) energy to deliver heat into the deeper layers of the skin. This helps stimulate collagen production and improve skin texture.
           </p>
           <div class="suitable-tag">
             <strong>Suitable for:</strong> Certain types of deep acne scars, including some ice pick scars, depending on their depth and the doctor's assessment.
@@ -1274,7 +1261,7 @@
         <div id="fractora" class="info-card">
           <h3>2. Fractora Program</h3>
           <p>
-            Fractora uses fractional radiofrequency (RF) energy delivered through microneedles. It creates controlled heat in the skin to stimulate collagen production and support skin remodeling.
+            <a href="https://bslclinic.com/en/resurfacing-laser-fractora/" target="_blank" rel="noopener noreferrer">Fractora</a> uses fractional radiofrequency (RF) energy delivered through microneedles. It creates controlled heat in the skin to stimulate collagen production and support skin remodeling.
           </p>
           <div class="suitable-tag">
             <strong>Suitable for:</strong> Acne scars with uneven skin texture and certain depressed scars. Its suitability for ice pick scars depends on the depth and shape of each scar.
@@ -1284,7 +1271,7 @@
         <div id="fraxel" class="info-card">
           <h3>3. Fraxel Laser Program</h3>
           <p>
-            Fraxel uses fractional laser technology to create tiny treatment zones in the skin. This helps stimulate collagen production and support skin renewal, making the skin look smoother over time.
+            <a href="https://bslclinic.com/en/fraxel-laser-technologies-program/" target="_blank" rel="noopener noreferrer">Fraxel</a> uses fractional laser technology to create tiny treatment zones in the skin. This helps stimulate collagen production and support skin renewal, making the skin look smoother over time.
           </p>
           <div class="suitable-tag">
             <strong>Suitable for:</strong> Rolling scars and other depressed acne scars that cause uneven skin texture. If fibrous bands are pulling the skin downward, Subcision may also be needed.
@@ -1294,7 +1281,7 @@
         <div id="pico-fractional" class="info-card">
           <h3>4. Pico Fractional Laser Program</h3>
           <p>
-            Pico Fractional uses short pulses of picosecond laser energy to create small treatment zones in the skin. This helps stimulate skin remodeling and improve uneven skin texture.
+            <a href="https://bslclinic.com/en/picoway-laser-dark-spots-acne-scars/" target="_blank" rel="noopener noreferrer">Pico Fractional</a> uses short pulses of picosecond laser energy to create small treatment zones in the skin. This helps stimulate skin remodeling and improve uneven skin texture.
           </p>
           <div class="suitable-tag">
             <strong>Suitable for:</strong> Certain shallow boxcar scars and other acne scars with uneven skin texture. The treatment approach depends on the depth of the scars.
@@ -1304,7 +1291,7 @@
         <div id="fractional-co2" class="info-card">
           <h3>5. Fractional CO2 Program</h3>
           <p>
-            Fractional CO2 uses laser energy to create tiny treatment areas in the skin while leaving the surrounding tissue intact. This stimulates collagen production and helps improve skin texture and the appearance of depressed scars.
+            <a href="https://bslclinic.com/en/fractional-co2-laser-resurfacing/" target="_blank" rel="noopener noreferrer">Fractional CO2</a> uses laser energy to create tiny treatment areas in the skin while leaving the surrounding tissue intact. This stimulates collagen production and helps improve skin texture and the appearance of depressed scars.
           </p>
           <div class="suitable-tag">
             <strong>Suitable for:</strong> Boxcar scars, especially those with more noticeable edges and deeper depressions. The doctor will assess the scar depth and skin condition before choosing the treatment.
@@ -1421,7 +1408,7 @@
             <span>Can I Get Laser Treatment If I Still Have Active Acne?</span>
             <span class="faq-icon">+</span>
           </button>
-          <div class="faq-answer" style="max-height: 200px;">
+          <div class="faq-answer">
             <div class="faq-answer-inner">
               It is usually better to control active acne before treating acne scars. This helps reduce inflammation and prevent new scars from forming.
             </div>
@@ -1601,90 +1588,4 @@
           <span id="refArrow">&#9650;</span> References
         </button>
         <ol class="ref-list" id="refList">
-          <li>Hendel K, Karmisholt K, Hedelund L, Haedersdal M. Fractional CO2-Laser Versus Microneedle Radiofrequency for Acne Scars: A Randomized, Single Treatment, Split-Face Trial. <em>Lasers Surg Med</em>. 2023 Apr;55(4):335-343.</li>
-          <li>Ahn GR, Kim JM, Park SJ, Li K, Kim BJ. Comparison of fractional picosecond 1064-nm laser and fractional carbon dioxide laser for treating atrophic acne scars: a randomized split-face trial. <em>Dermatol Surg</em>. 2021 Feb;47(2):e58-e65.</li>
-          <li>Bhargava S, Cunha PR, Lee J, Kroumpouzos G. Acne Scarring Management: Systematic Review and Evaluation of the Evidence. <em>Am J Clin Dermatol</em>. 2018 Aug;19(4):459-477.</li>
-          <li>Kravvas G, Al-Niaimi F. A systematic review of treatments for acne scarring. Part 2: Energy-based techniques. <em>Scars Burn Heal</em>. 2018 May 10;4:2059513118793420.</li>
-          <li>Vempati A, Zhou C, Tam C, Khong J, Rubanowitz A, Tam K, Hazany S, Vempati R, Hazany S. Subcision for Atrophic Acne Scarring: A Comprehensive Review of Surgical Instruments and Combinatorial Treatments. <em>Clin Cosmet Investig Dermatol</em>. 2023 Jan 18;16:125-134.</li>
-        </ol>
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <div class="footer-title">BSL CLINIC BANGKOK</div>
-        <p style="color: rgba(255,255,255,0.75); font-size: 13.5px;">
-          Dermatologist-led skin, aesthetic, and laser treatment center in Bangkok with over 35 years of clinical experience.
-        </p>
-      </div>
-
-      <div>
-        <div class="footer-title">Branches</div>
-        <ul class="footer-links">
-          <li>Silom Branch (MRT Silom / BTS Sala Daeng)</li>
-          <li>Sukhumvit Branch, G Fl. Times Square (BTS Asok / MRT Sukhumvit)</li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="footer-title">Quick Contact</div>
-        <ul class="footer-links">
-          <li><a href="tel:+66993438666">Tel: +66 99-343-8666</a></li>
-          <li><a href="https://wa.me/66620136667" target="_blank" rel="noopener noreferrer">WhatsApp: +66 62-013-6667</a></li>
-          <li><a href="https://bslclinic.com/en/enquiry-form-en/" target="_blank" rel="noopener noreferrer">Online Enquiry Form</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      Article Mockup created for Content Writer &amp; SEO Assessment &bull; Inspired by BSL Clinic Brand Guidelines
-    </div>
-  </footer>
-
-  <script>
-    function toggleTOC() {
-      const list = document.getElementById('tocList');
-      const btn = document.getElementById('tocBtn');
-      list.classList.toggle('collapsed');
-      btn.textContent = list.classList.contains('collapsed') ? 'Show' : 'Hide';
-    }
-
-    document.querySelectorAll('.faq-question').forEach((button) => {
-      button.addEventListener('click', () => {
-        const item = button.parentElement;
-        const answer = item.querySelector('.faq-answer');
-        const isOpen = item.classList.contains('active');
-
-        document.querySelectorAll('.faq-item').forEach((otherItem) => {
-          if (otherItem !== item) {
-            otherItem.classList.remove('active');
-            otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-            otherItem.querySelector('.faq-answer').style.maxHeight = null;
-          }
-        });
-
-        if (isOpen) {
-          item.classList.remove('active');
-          button.setAttribute('aria-expanded', 'false');
-          answer.style.maxHeight = null;
-        } else {
-          item.classList.add('active');
-          button.setAttribute('aria-expanded', 'true');
-          answer.style.maxHeight = answer.scrollHeight + 'px';
-        }
-      });
-    });
-
-    function toggleReferences() {
-      const refList = document.getElementById('refList');
-      const refArrow = document.getElementById('refArrow');
-      refList.classList.toggle('hidden');
-      refArrow.innerHTML = refList.classList.contains('hidden') ? '&#9660;' : '&#9650;';
-    }
-  </script>
-
-</body>
-</html>
+          <li>Hendel K, Karmisholt K, Hedelund L, Haedersdal M. Fractional CO2-Laser Versus Microneedle Radiofrequency for Acne Scars: A Randomized, Single Treatment, Split-Face Trial. <em>Lasers Surg Med</em>. 2023 Apr;55(4):335-343
