@@ -17,6 +17,7 @@
       --mint: #2cc4b6;
       --mint-dark: #21a69a;
       --mint-light: #e8faf8;
+      --gold: #ffc700;
       --text-main: #222938;
       --text-muted: #525d73;
       --border: #e2e8f0;
@@ -87,7 +88,8 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: var(--white);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
@@ -152,6 +154,7 @@
       border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
+      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -159,6 +162,7 @@
 
     .btn-pill-mint:hover {
       background: var(--mint-dark);
+      transform: translateY(-1px);
     }
 
     .btn-pill-navy {
@@ -168,6 +172,7 @@
       border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
+      transition: 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -175,6 +180,7 @@
 
     .btn-pill-navy:hover {
       background: var(--navy-dark);
+      transform: translateY(-1px);
     }
 
     /* BREADCRUMB */
@@ -240,7 +246,7 @@
     }
 
     h1.article-title {
-      font-size: 34px;
+      font-size: clamp(28px, 4vw, 38px);
       line-height: 1.28;
       color: var(--navy);
       font-weight: 800;
@@ -295,6 +301,7 @@
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
+      user-select: none;
     }
 
     .toc-header h2 {
@@ -368,6 +375,11 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-img-link:hover {
+      transform: translateY(-3px);
     }
 
     .cta-img-link img {
@@ -425,6 +437,11 @@
     .cta-single-center a {
       display: inline-block;
       max-width: 560px;
+      transition: transform 0.2s ease;
+    }
+
+    .cta-single-center a:hover {
+      transform: translateY(-3px);
     }
 
     /* SECTIONS & CARDS */
@@ -434,7 +451,7 @@
     }
 
     h2.section-h2 {
-      font-size: 26px;
+      font-size: clamp(22px, 3vw, 28px);
       color: var(--navy);
       font-weight: 800;
       margin-bottom: 18px;
@@ -518,7 +535,7 @@
       display: inline-block;
       background: var(--mint);
       color: var(--white);
-      font-size: 21px;
+      font-size: clamp(18px, 2.5vw, 22px);
       font-weight: 800;
       padding: 12px 34px;
       border-radius: 999px;
@@ -538,6 +555,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+
+    .yt-card:hover {
+      transform: translateY(-4px);
     }
 
     .yt-thumb-box {
@@ -606,6 +628,10 @@
       font-size: 15.5px;
       font-weight: 600;
       line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .yt-link-hint {
@@ -825,6 +851,7 @@
       justify-content: center;
       font-size: 18px;
       font-weight: 800;
+      transition: transform 0.25s ease;
     }
 
     .faq-item.active .faq-icon {
@@ -834,11 +861,9 @@
     }
 
     .faq-answer {
-      display: none;
-    }
-
-    .faq-item.active .faq-answer {
-      display: block;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
     }
 
     .faq-answer-inner {
@@ -1158,434 +1183,3 @@
         <div id="ice-pick-scars" class="info-card">
           <h3>1. Ice Pick Scars</h3>
           <p>
-            Ice pick scars are narrow, deep scars that look like small holes in the skin. They often appear as separate scars scattered across the skin. This type of acne scar is one of the most difficult to treat because it can extend deep into the dermis (the deeper layer of the skin).
-          </p>
-          <p style="margin-bottom: 0;">
-            Treatment may require targeted laser energy or specific procedures to stimulate tissue repair and collagen production from deeper layers of the skin.
-          </p>
-        </div>
-
-        <div id="rolling-scars" class="info-card">
-          <h3>2. Rolling Scars</h3>
-          <p>
-            Rolling scars have shallow, rounded edges that make the skin look uneven or wavy. They develop when fibrous bands (scar tissue) under the skin pull the surface downward, creating a sunken appearance.
-          </p>
-          <p style="margin-bottom: 0;">
-            Treatment often involves lasers that stimulate collagen production in deeper skin layers. Subcision may also be used to release the fibrous bands, allowing the skin to lift and look smoother.
-          </p>
-        </div>
-
-        <div id="boxcar-scars" class="info-card">
-          <h3>3. Boxcar Scars</h3>
-          <p>
-            Boxcar scars are wider depressions with clear, sharp edges and a flat base. They can be round or square in shape. Laser treatments that help resurface the skin and smooth the edges of the scars may be suitable for this type of acne scar.
-          </p>
-          <p style="margin-bottom: 0;">
-            These treatments can also stimulate collagen production to help improve the depth and appearance of the scars.
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- SECTION 2: FULL-WIDTH NAVY YOUTUBE VIDEO BAND -->
-  <section id="dermatologist-videos" class="youtube-band" style="scroll-margin-top: 80px;">
-    <div class="youtube-band-inner">
-      <div class="youtube-pill-wrap">
-        <h2 class="youtube-pill-title">Dermatologist Insights: Acne Scars at BSL Clinic</h2>
-      </div>
-
-      <div class="youtube-grid-2">
-        <a href="https://youtu.be/qzb5U8NFpxY?si=8EIuuzrPlDQOJaSZ" target="_blank" rel="noopener noreferrer" class="yt-card">
-          <div class="yt-thumb-box">
-            <img
-              src="https://img.youtube.com/vi/qzb5U8NFpxY/hqdefault.jpg"
-              alt="สิวแบบไหน ทำให้เกิดหลุมสิว? | Skin insider EP.11"
-            />
-            <div class="yt-play-btn" aria-hidden="true"></div>
-            <span class="yt-watch-badge">Watch on YouTube</span>
-          </div>
-          <div class="yt-caption-area">
-            <div class="yt-video-title" title="สิวแบบไหน ทำให้เกิดหลุมสิว? | Skin insider EP.11">
-              สิวแบบไหน ทำให้เกิดหลุมสิว? | Skin insider EP.11
-            </div>
-            <span class="yt-link-hint">Click to watch video &rarr;</span>
-          </div>
-        </a>
-
-        <a href="https://youtu.be/d3cxclToz0k?si=sPH6VOUFMkO7RDlM" target="_blank" rel="noopener noreferrer" class="yt-card">
-          <div class="yt-thumb-box">
-            <img
-              src="https://img.youtube.com/vi/d3cxclToz0k/hqdefault.jpg"
-              alt="รักษาหลุมสิว | EP.2 | หลุมสิว รักษาแบบไหน ที่ช่วยให้ผิวดูเรียบเนียนขึ้น | BSL Clinic"
-            />
-            <div class="yt-play-btn" aria-hidden="true"></div>
-            <span class="yt-watch-badge">Watch on YouTube</span>
-          </div>
-          <div class="yt-caption-area">
-            <div class="yt-video-title" title="รักษาหลุมสิว | EP.2 | หลุมสิว รักษาแบบไหน ที่ช่วยให้ผิวดูเรียบเนียนขึ้น | BSL Clinic">
-              รักษาหลุมสิว | EP.2 | หลุมสิว รักษาแบบไหน ที่ช่วยให้ผิวดูเรียบเนียนขึ้น | BSL Clinic
-            </div>
-            <span class="yt-link-hint">Click to watch video &rarr;</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <main class="article-container" style="padding-top: 10px;">
-
-    <!-- SECTION 3: 5 LASER TECHNOLOGIES -->
-    <section id="laser-options" class="content-section">
-      <h2 class="section-h2">Find the Best Laser for Each Type of Acne Scar</h2>
-
-      <figure class="article-figure">
-        <img
-          src="5 Best Laser Technologies for Acne Scars.png"
-          alt="5 laser technologies for Acne Scar Treatment: Morpheus8, Fractora, Fraxel, Pico Fractional, and Fractional CO2"
-        />
-      </figure>
-
-      <div class="info-card-list">
-        <div id="morpheus8" class="info-card">
-          <h3>1. Morpheus8 Program</h3>
-          <p>
-            <a href="https://bangkokaestheticclinic.com/body-contouring-morpheus8/" target="_blank" rel="noopener noreferrer">Morpheus8</a> combines microneedling with radiofrequency (RF) energy to deliver heat into the deeper layers of the skin. This helps stimulate collagen production and improve skin texture.
-          </p>
-          <div class="suitable-tag">
-            <strong>Suitable for:</strong> Certain types of deep acne scars, including some ice pick scars, depending on their depth and the doctor's assessment.
-          </div>
-        </div>
-
-        <div id="fractora" class="info-card">
-          <h3>2. Fractora Program</h3>
-          <p>
-            <a href="https://bslclinic.com/en/resurfacing-laser-fractora/" target="_blank" rel="noopener noreferrer">Fractora</a> uses fractional radiofrequency (RF) energy delivered through microneedles. It creates controlled heat in the skin to stimulate collagen production and support skin remodeling.
-          </p>
-          <div class="suitable-tag">
-            <strong>Suitable for:</strong> Acne scars with uneven skin texture and certain depressed scars. Its suitability for ice pick scars depends on the depth and shape of each scar.
-          </div>
-        </div>
-
-        <div id="fraxel" class="info-card">
-          <h3>3. Fraxel Laser Program</h3>
-          <p>
-            <a href="https://bslclinic.com/en/fraxel-laser-technologies-program/" target="_blank" rel="noopener noreferrer">Fraxel</a> uses fractional laser technology to create tiny treatment zones in the skin. This helps stimulate collagen production and support skin renewal, making the skin look smoother over time.
-          </p>
-          <div class="suitable-tag">
-            <strong>Suitable for:</strong> Rolling scars and other depressed acne scars that cause uneven skin texture. If fibrous bands are pulling the skin downward, Subcision may also be needed.
-          </div>
-        </div>
-
-        <div id="pico-fractional" class="info-card">
-          <h3>4. Pico Fractional Laser Program</h3>
-          <p>
-            <a href="https://bslclinic.com/en/picoway-laser-dark-spots-acne-scars/" target="_blank" rel="noopener noreferrer">Pico Fractional</a> uses short pulses of picosecond laser energy to create small treatment zones in the skin. This helps stimulate skin remodeling and improve uneven skin texture.
-          </p>
-          <div class="suitable-tag">
-            <strong>Suitable for:</strong> Certain shallow boxcar scars and other acne scars with uneven skin texture. The treatment approach depends on the depth of the scars.
-          </div>
-        </div>
-
-        <div id="fractional-co2" class="info-card">
-          <h3>5. Fractional CO2 Program</h3>
-          <p>
-            <a href="https://bslclinic.com/en/fractional-co2-laser-resurfacing/" target="_blank" rel="noopener noreferrer">Fractional CO2</a> uses laser energy to create tiny treatment areas in the skin while leaving the surrounding tissue intact. This stimulates collagen production and helps improve skin texture and the appearance of depressed scars.
-          </p>
-          <div class="suitable-tag">
-            <strong>Suitable for:</strong> Boxcar scars, especially those with more noticeable edges and deeper depressions. The doctor will assess the scar depth and skin condition before choosing the treatment.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4: PATIENT RESULTS & REVIEW -->
-    <section id="patient-results" class="content-section">
-      <h2 class="section-h2">Laser Acne Scar Treatment Results</h2>
-
-      <div class="results-showcase">
-        <div class="testimonial-top">
-          <div class="quote-box">
-            <div class="quote-mark">&ldquo;</div>
-            <p class="quote-text">
-              My acne scars are gradually looking smoother, and my confidence is back.
-            </p>
-            <div class="quote-author">Khun Kathryn</div>
-            <div class="quote-role">Acne &amp; Acne Scar Treatment Review, BSL Clinic</div>
-          </div>
-
-          <div class="portrait-card">
-            <img
-              src="660002-A-Kathryn-Trudeau-Conn-768x940.webp"
-              alt="Khun Kathryn’s Laser Acne Scar Treatment review at BSL Clinic."
-            />
-          </div>
-        </div>
-
-        <div class="results-bottom-grid">
-          <div class="before-after-card">
-            <img
-              src="660002-A-Kathryn-Trudeau-Conn-รักษาสิว-1536x864.webp"
-              alt="Khun Kathryn’s before and after Acne Scar Treatment at BSL Clinic"
-            />
-          </div>
-
-          <a href="https://youtu.be/FqNCodhWgy8?si=0TCV6fygTJjdc-u1" target="_blank" rel="noopener noreferrer" class="review-yt-card">
-            <div class="yt-thumb-box">
-              <img
-                src="https://img.youtube.com/vi/FqNCodhWgy8/hqdefault.jpg"
-                alt="Acne &amp; Scar Treatment Review: Helping a Foreigner Regain Confidence | BSL Clinic"
-              />
-              <div class="yt-play-btn" aria-hidden="true"></div>
-              <span class="yt-watch-badge">Watch Review on YouTube</span>
-            </div>
-            <div class="review-yt-caption">
-              <strong>Acne &amp; Scar Treatment Review: A Teacher's Path to Smiles and Confidence</strong>
-              <span>Click to watch full patient story &rarr;</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 5: EFFECTIVENESS -->
-    <section id="effectiveness" class="content-section">
-      <h2 class="section-h2">Is Laser Acne Scar Treatment 100% Effective?</h2>
-      <p>
-        Laser treatment is one of the effective ways to improve the appearance of acne scars and restore smoother skin. However, no treatment can completely remove acne scars 100%, especially deep scars such as Ice Pick Scars, which are more difficult to treat.
-      </p>
-      <p>
-        However, with consistent sessions, laser procedures can help make acne scars look shallower, improve skin texture, and make scars less noticeable. In general, improvement may range from around <strong>30–70%</strong>, depending on the type and depth of the scars, as well as how each person's skin responds to treatment.
-      </p>
-    </section>
-
-    <!-- SECTION 6: MULTIPLE SESSIONS -->
-    <section id="multiple-sessions" class="content-section">
-      <h2 class="section-h2">Why Does Acne Scar Laser Take Multiple Sessions?</h2>
-      <p>
-        Laser treatment for acne scars is often offered as a treatment course. In general, dermatologists may recommend around 3–5 sessions or more to achieve clear results. However, the number of sessions can vary depending on the type and depth of acne scars, as well as each person's skin condition.
-      </p>
-
-      <div class="session-box">
-        <p style="font-weight: 700; color: var(--navy); margin-bottom: 10px;">The estimated number of sessions may be as follows:</p>
-        <ul>
-          <li>Mild acne scars: Around 3–5 sessions</li>
-          <li>Moderate acne scars: Around 4–7 sessions</li>
-          <li>Deep acne scars: 5–10 sessions or more</li>
-        </ul>
-      </div>
-
-      <p>
-        The main reason multiple sessions are needed is that your body takes about <strong>4–6 weeks</strong> to naturally repair tissue and produce new collagen. Allowing enough time between sessions helps the skin recover and supports gradual improvements in skin texture and the appearance of acne scars.
-      </p>
-
-      <!-- BOOK NOW CTA -->
-      <div class="cta-single-center">
-        <a href="https://bslclinic.com/en/enquiry-form-en/" target="_blank" rel="noopener noreferrer" aria-label="Book Now Submit an Enquiry">
-          <img
-            src="booknow_Botton-6แพทย์-bsl-1.png"
-            alt="Book Now Submit an Enquiry with BSL Clinic Dermatologists"
-          />
-        </a>
-      </div>
-
-      <div class="consult-banner">
-        <h3>Not sure which treatment<br />is right for your skin?</h3>
-        <a href="https://bslclinic.com/en/enquiry-form-en/" target="_blank" rel="noopener noreferrer" class="btn-consult-mint">
-          Consult BSL Clinic Doctors &gt;
-        </a>
-      </div>
-    </section>
-
-    <!-- SECTION 7: FAQ ACCORDION -->
-    <section id="faq" class="content-section">
-      <h2 class="section-h2">Frequently Asked Questions (FAQ)</h2>
-
-      <div class="faq-accordion">
-        <div class="faq-item active">
-          <button type="button" class="faq-question" aria-expanded="true">
-            <span>Can I Get Laser Treatment If I Still Have Active Acne?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              It is usually better to control active acne before treating acne scars. This helps reduce inflammation and prevent new scars from forming.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Can One Laser Treat All Three Types of Acne Scars?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Not always. Ice pick, rolling, and boxcar scars have different shapes and depths. Your dermatologist may recommend different technologies or combine treatments to address each type.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Why do I need a dermatologist exam first?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              A skin exam identifies your exact scar types and depth, allowing the doctor to choose the safest, most effective laser for you.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Which Type of Acne Scar Is the Most Difficult to Treat?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Ice pick scars are often more difficult to treat because they are narrow and extend deep into the dermis. They may require specific treatment techniques based on their depth.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Can different acne scar treatments be combined?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Yes. Because most people have multiple scar types at once, doctors often combine lasers—or add subcision—for better results.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>How often should I get treated?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Sessions are typically spaced 4–6 weeks apart so your skin has time to heal and produce new collagen.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>What Is the Difference Between Fraxel and Fractional CO2 Laser?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Both use fractional laser technology to stimulate skin renewal and collagen production. However, they use different laser technologies and treatment approaches. The right option depends on your skin condition and acne scar type.
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button type="button" class="faq-question" aria-expanded="false">
-            <span>Why Do Acne Scar Results Take Time to Become Visible?</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Laser treatment works by stimulating the skin's natural healing process and collagen production. The skin needs time to recover and remodel, so improvements usually appear gradually rather than immediately.
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 8: WHY BSL CLINIC -->
-    <section id="why-bsl" class="content-section">
-      <h2 class="section-h2">Get the Right Acne Scar Treatment at BSL Clinic</h2>
-
-      <figure class="article-figure">
-        <img
-          src="b5301ecc-7f05-4ac0-b580-551edd299941.webp"
-          alt="BSL Clinic team of dermatologists in Bangkok for skin, laser, and Acne Scar Treatment."
-        />
-      </figure>
-
-      <p>
-        At BSL Clinic, we understand how acne scars can affect your skin and confidence. That is why we create personalized treatment plans based on each patient's skin condition, concerns, and goals. We carefully select and combine different treatment methods to provide an approach that suits each individual.
-      </p>
-
-      <p style="font-weight: 700; color: var(--navy);">Here is why so many patients trust BSL Clinic for acne scar treatment:</p>
-
-      <ul class="trust-list">
-        <li>
-          <strong>Personalized Skin Assessment:</strong> We carefully examine and assess each patient's acne scars to understand their type, depth, and skin condition. This helps us create a treatment plan that meets their needs and expectations.
-        </li>
-        <li>
-          <strong>Carefully Selected Treatment Technologies:</strong> Our doctors select suitable technologies and design personalized treatment plans. Different treatment methods can also be combined to address specific skin concerns more effectively.
-        </li>
-        <li>
-          <strong>Close Aftercare and Follow-up:</strong> Our staff provide advice on how to care for your skin after treatment. We also follow up closely to monitor your skin's recovery and progress.
-        </li>
-        <li>
-          <strong>Real Acne Scar Treatment Cases:</strong> We have real patient cases showing improvements after acne scar treatment. Each treatment plan is designed around the patient's individual skin concerns and goals. We focus on providing appropriate care without unnecessary treatments.
-        </li>
-        <li>
-          <strong>Convenient Locations in Bangkok:</strong> BSL Clinic has two branches in central Bangkok, making it easy to visit us:
-          <ol class="branch-sublist">
-            <li><strong>Silom Branch:</strong> Conveniently accessible via MRT Silom Station or BTS Sala Daeng Station.</li>
-            <li><strong>Sukhumvit Branch:</strong> Located on the G Floor of Times Square Building, accessible via MRT Sukhumvit Station or BTS Asok Station.</li>
-          </ol>
-        </li>
-      </ul>
-
-      <!-- CTA PAIR 2: WHATSAPP & WECHAT -->
-      <div class="cta-pair-grid">
-        <a href="https://wa.me/66620136667" target="_blank" rel="noopener noreferrer" class="cta-img-link" aria-label="Chat on WhatsApp">
-          <img
-            src="Whats-App-with-us_Botton-1.png"
-            alt="Contact BSL Clinic via WhatsApp"
-          />
-        </a>
-
-        <a href="https://bslclinic.com/en/enquiry-form-en/" target="_blank" rel="noopener noreferrer" class="cta-img-link" aria-label="Contact via WeChat">
-          <img
-            src="We_chat-with-us_Botton-5.png"
-            alt="Contact BSL Clinic via WeChat"
-          />
-        </a>
-      </div>
-
-      <!-- AUTHOR BOX -->
-      <div class="author-box">
-        <div class="author-avatar">
-          <img
-            src="Wipanee-Akarapusit-MD-พญ-วิภาณี-อัครภูษิต-ว39676-copy.webp"
-            alt="Wipanee Akarapusit, M.D. Dermatologist at BSL Clinic"
-          />
-        </div>
-        <div>
-          <div class="author-label">Authored &amp; Medically Reviewed by</div>
-          <div class="author-name">Wipanee Akarapusit, M.D.</div>
-          <div class="author-cred">Dermatologist, BSL Clinic | Medical License No. 39676</div>
-        </div>
-      </div>
-
-      <!-- BOTTOM BOOK NOW CTA -->
-      <div class="cta-single-center">
-        <a href="https://bslclinic.com/en/enquiry-form-en/" target="_blank" rel="noopener noreferrer" aria-label="Book Now Submit an Enquiry">
-          <img
-            src="booknow_Botton-6แพทย์-bsl-1.png"
-            alt="Book Now Submit an Enquiry with BSL Clinic Doctors"
-          />
-        </a>
-      </div>
-
-      <!-- MEDICAL REFERENCES -->
-      <div id="references" class="references-box" style="scroll-margin-top: 90px;">
-        <button type="button" class="ref-toggle" onclick="toggleReferences()">
-          <span id="refArrow">&#9650;</span> References
-        </button>
-        <ol class="ref-list" id="refList">
-          <li>Hendel K, Karmisholt K, Hedelund L, Haedersdal M. Fractional CO2-Laser Versus Microneedle Radiofrequency for Acne Scars: A Randomized, Single Treatment, Split-Face Trial. <em>Lasers Surg Med</em>. 2023 Apr;55(4):335-343
